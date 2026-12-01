@@ -4,7 +4,9 @@ import { phaseLabel } from "../utils/competitionLabels";
 import "./CompetitionBracket.css";
 import PlayerBadge from "./PlayerBadge";
 
-const LEG_LABELS = { 1: "Aller", 2: "Retour" };
+// 3 = match decisif : joue seulement si le total aller + retour est a
+// egalite (sur FC Mobile chaque match se termine seul).
+const LEG_LABELS = { 1: "Aller", 2: "Retour", 3: "Match décisif" };
 
 // Les deux nombres d'un match, dans l'ordre des joueurs de la carte
 // (le mieux classe d'abord) : au retour c'est l'autre joueur qui recoit,
@@ -13,7 +15,7 @@ function orient(match, firstPlayerId, home, away) {
   return match.home_player.id === firstPlayerId ? [home, away] : [away, home];
 }
 
-// Ligne de detail : "Aller 1-1 · Retour 0-0 · tab 4-3".
+// Ligne de detail : "Aller 2-1 · Retour 1-2 · Match décisif 1-1 · tab 4-3".
 function legsSummary(tie) {
   const firstId = tie.players[0].id;
 

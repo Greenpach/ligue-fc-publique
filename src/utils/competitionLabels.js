@@ -10,8 +10,8 @@ const PHASE_LABELS = {
 
 /**
  * Titre d'un tour : "Phase de ligue · J3", "Quarts de finale · Aller"...
- * L'aller/retour se lit sur le match (leg 1 ou 2) : la finale, match
- * unique (leg null), n'a pas de suffixe.
+ * L'aller/retour se lit sur le match (leg 1 ou 2, 3 = match decisif) :
+ * la finale, match unique (leg null), n'a pas de suffixe.
  */
 export function roundTitle(round) {
   const label = PHASE_LABELS[round.phase] ?? round.phase;
@@ -24,6 +24,7 @@ export function roundTitle(round) {
 
   if (leg === 1) return `${label} · Aller`;
   if (leg === 2) return `${label} · Retour`;
+  if (leg === 3) return `${label} · Match décisif`;
 
   return label;
 }
