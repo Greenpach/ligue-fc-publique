@@ -11,12 +11,15 @@ function darken(hex, factor = 0.72) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
+// badgeColor : couleur imposee de la pastille (ex. Ligue des Champions,
+// qui n'a pas de ligue). Sinon la couleur vient de la ligue.
 export default function ShareCardFrame({
   leagueId,
   leagueName,
   divisionName,
   subtitle,
   dateLabel,
+  badgeColor,
   children,
 }) {
   return (
@@ -33,7 +36,9 @@ export default function ShareCardFrame({
         <h2 className="share-card__league">{leagueName}</h2>
         <span
           className="share-card__division"
-          style={{ backgroundColor: darken(leagueColor(leagueId)) }}
+          style={{
+            backgroundColor: badgeColor ?? darken(leagueColor(leagueId)),
+          }}
         >
           {divisionName}
         </span>
