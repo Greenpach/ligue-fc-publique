@@ -11,19 +11,24 @@ function darken(hex, factor = 0.72) {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-// badgeColor : couleur imposee de la pastille (ex. Ligue des Champions,
-// qui n'a pas de ligue). Sinon la couleur vient de la ligue.
+// theme="champions" : image de la Ligue des Champions, fond bleu de la
+// competition (comme son bloc sur le site). La couleur de la pastille est
+// alors geree par le CSS du theme et non par la couleur d'une ligue.
 export default function ShareCardFrame({
   leagueId,
   leagueName,
   divisionName,
   subtitle,
   dateLabel,
-  badgeColor,
+  theme,
   children,
 }) {
+  const isChampions = theme === "champions";
+
   return (
-    <div className="share-card">
+    <div
+      className={`share-card${isChampions ? " share-card--champions" : ""}`}
+    >
       <div className="share-card__header">
         <div className="share-card__brand">
           <img className="share-card__logo" src="/favicon.png" alt="" />
@@ -36,9 +41,11 @@ export default function ShareCardFrame({
         <h2 className="share-card__league">{leagueName}</h2>
         <span
           className="share-card__division"
-          style={{
-            backgroundColor: badgeColor ?? darken(leagueColor(leagueId)),
-          }}
+          style={
+            isChampions
+              ? undefined
+              : { backgroundColor: darken(leagueColor(leagueId)) }
+          }
         >
           {divisionName}
         </span>

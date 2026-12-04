@@ -430,3 +430,39 @@
   font-size: 20px;
   color: #64748b;
 }
+
+/* ---- Ligue des Champions : fond bleu de la competition ---- */
+
+/* Meme bleu que le bloc LDC du site. Seuls les textes poses directement
+   sur le fond passent en clair : les cartes blanches (tableau, matchs,
+   confrontations) gardent leurs couleurs pour rester lisibles. */
+.share-card--champions {
+  background-color: #0c2a77;
+  color: #ffffff;
+}
+
+.share-card--champions .share-card__subtitle,
+.share-card--champions .share-card__footer,
+.share-card--champions .share-legend,
+.share-card--champions .share-tiebreak {
+  color: #c7d2fe;
+}
+
+/* Pastille blanche a texte bleu : une pastille bleue disparaitrait
+   dans le fond. */
+.share-card--champions .share-card__division {
+  background-color: #ffffff;
+  color: #0c2a77;
+}
+
+.share-card--champions .share-bracket__phase {
+  color: #ffffff;
+}
+
+/* Les cartes blanches reprennent le texte fonce : sans cela elles
+   heriteraient du blanc du theme et deviendraient illisibles. */
+.share-card--champions .share-table,
+.share-card--champions .share-matches,
+.share-card--champions .share-bracket__tie {
+  color: #0f172a;
+}

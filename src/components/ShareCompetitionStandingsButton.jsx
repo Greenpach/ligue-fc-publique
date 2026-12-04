@@ -2,7 +2,6 @@ import ShareImageButton from "./ShareImageButton";
 import ShareCardFrame from "./ShareCardFrame";
 import { buildShareFileName } from "../utils/shareFileName";
 import { formatLongDate } from "../utils/date";
-import { CHAMPIONS_COLOR } from "../utils/competitionLabels";
 
 // Partage du classement de la phase de ligue de la Ligue des Champions.
 // Meme mecanique que le classement d'une division, avec la ligue de
@@ -23,7 +22,7 @@ export default function ShareCompetitionStandingsButton({
         divisionName={competitionName}
         subtitle="Phase de ligue · Classement"
         dateLabel={formatLongDate(new Date())}
-        badgeColor={CHAMPIONS_COLOR}
+        theme="champions"
       >
         <div className="share-table share-table--competition">
           <div className="share-table__row share-table__row--head">

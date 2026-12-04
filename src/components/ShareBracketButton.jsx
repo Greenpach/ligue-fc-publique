@@ -2,7 +2,7 @@ import ShareImageButton from "./ShareImageButton";
 import ShareCardFrame from "./ShareCardFrame";
 import { buildShareFileName } from "../utils/shareFileName";
 import { formatLongDate } from "../utils/date";
-import { CHAMPIONS_COLOR, phaseLabel } from "../utils/competitionLabels";
+import { phaseLabel } from "../utils/competitionLabels";
 import { legsSummary } from "../utils/bracketSummary";
 
 // Une confrontation dans l'image : les deux joueurs (le mieux classe
@@ -57,7 +57,7 @@ export default function ShareBracketButton({
         divisionName={competitionName}
         subtitle="Phase finale"
         dateLabel={formatLongDate(new Date())}
-        badgeColor={CHAMPIONS_COLOR}
+        theme="champions"
       >
         {champion && (
           <p className="share-bracket__champion">Champion : {champion.name}</p>

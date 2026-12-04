@@ -31,7 +31,7 @@ export default function ShareCompetitionMatchesButton({
         divisionName={competition.name}
         subtitle={`Matchs du jour · ${title}`}
         dateLabel={formatLongDate(selectedDate)}
-        badgeColor={CHAMPIONS_COLOR}
+        theme="champions"
       >
         <ShareMatchList matches={round.matches} accentColor={CHAMPIONS_COLOR} />
       </ShareCardFrame>
