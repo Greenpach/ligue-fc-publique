@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { fetchCompetitionStandings } from "../api/publicApi";
 import PlayerBadge from "./PlayerBadge";
+import ShareCompetitionStandingsButton from "./ShareCompetitionStandingsButton";
 import "./StandingsTable.css";
 import "./CompetitionStandings.css";
 
-export default function CompetitionStandings({ competitionId }) {
+export default function CompetitionStandings({
+  competitionId,
+  competitionName,
+}) {
   const [data, setData] = useState(null);
   const [status, setStatus] = useState("success"); // success | error
   const [loadedId, setLoadedId] = useState(null);
@@ -48,6 +52,13 @@ export default function CompetitionStandings({ competitionId }) {
 
   return (
     <>
+      {/* Bouton au-dessus du tableau, comme sur la page d'une division. */}
+      <ShareCompetitionStandingsButton
+        competitionName={competitionName}
+        standings={standings}
+        qualificationSize={qualificationSize}
+      />
+
       <div className="standings-table-wrapper">
         <table className="standings-table">
           <thead>

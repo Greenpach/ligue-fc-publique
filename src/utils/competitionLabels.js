@@ -8,6 +8,10 @@ const PHASE_LABELS = {
   final: "Finale",
 };
 
+// Couleur propre a la Ligue des Champions (le bleu de son bloc sur
+// l'accueil) : pastille et bord des images de partage.
+export const CHAMPIONS_COLOR = "#0c2a77";
+
 /**
  * Titre d'un tour : "Phase de ligue · J3", "Quarts de finale · Aller"...
  * L'aller/retour se lit sur le match (leg 1 ou 2, 3 = match decisif) :

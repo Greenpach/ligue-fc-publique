@@ -74,9 +74,15 @@ export default function Competition() {
 
       <div className="competition-page__content">
         {view === "standings" ? (
-          <CompetitionStandings competitionId={id} />
+          <CompetitionStandings
+            competitionId={id}
+            competitionName={competition.name}
+          />
         ) : (
-          <CompetitionBracket competitionId={id} />
+          <CompetitionBracket
+            competitionId={id}
+            competitionName={competition.name}
+          />
         )}
       </div>
     </div>
