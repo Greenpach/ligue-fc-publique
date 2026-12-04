@@ -82,6 +82,7 @@ export default function MatchesToday({ selectedDate }) {
           key={entry.competition.id}
           competition={entry.competition}
           rounds={entry.rounds}
+          selectedDate={selectedDate}
         />
       ))}
     </div>
